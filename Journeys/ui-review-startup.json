@@ -1,0 +1,14 @@
+{
+  "name": "ui-review-startup",
+  "description": "Sesión de ui-review: Monitor recién arrancado, transporte mock retenido (mundo vacío). Ciclo día/noche congelado y música silenciada. Slug 01, no renombrar.",
+  "settle": 2,
+  "steps": [
+    { "do": "expect", "view": "Game", "held": true, "mock_done": false },
+    { "do": "expect", "water_visible": false, "decorations_visible": false, "animals_visible": false },
+    { "do": "invoke", "action": "world.freeze" },
+    { "do": "wait", "frames": 30 },
+    { "do": "expect", "panel": "log", "expanded": true },
+    { "do": "expect", "panel": "teams", "expanded": true },
+    { "do": "screenshot", "as": "01-startup-empty" }
+  ]
+}

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://ui/timeline_bar.tscn" id="8_tlbar"]
 [ext_resource type="PackedScene" uid="uid://dqx1mus1cplr" path="res://audio/MusicPlayer.tscn" id="9_musicpl"]
 [ext_resource type="Script" uid="uid://kb101kteyjvk" path="res://entities/sky/DayNightCycle.cs" id="10_dnc"]
+[ext_resource type="Script" path="res://automation/AutomationBridge.cs" id="11_autob"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6sjpb"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -61,6 +62,10 @@ environment = SubResource("Environment_k485n")
 
 [node name="ScreenshotService" type="Node" parent="." unique_id=1425915694]
 script = ExtResource("7_scrn1")
+
+[node name="AutomationBridge" type="Node" parent="." unique_id=1873402951]
+process_mode = 3
+script = ExtResource("11_autob")
 
 [node name="MusicPlayer" parent="." unique_id=10970874 instance=ExtResource("9_musicpl")]
 process_mode = 3

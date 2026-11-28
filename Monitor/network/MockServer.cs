@@ -203,6 +203,21 @@ public class MockServer
         _delay = 1f / Mathf.Max(1, t);
     }
 
+    /// <summary>True cuando ya se ha entregado toda la secuencia predefinida.</summary>
+    public bool ScriptFinished => _currentIndex >= _messages.Count;
+
+    /// <summary>
+    /// Devuelve de golpe lo que queda de la secuencia predefinida y la da por entregada. Lo usa el
+    /// puente de automatización (ServerTransport.TakeMockScript) para reproducir el guion sin
+    /// depender del temporizador.
+    /// </summary>
+    public List<string> TakeRemainingScript()
+    {
+        List<string> remaining = _messages.GetRange(_currentIndex, _messages.Count - _currentIndex);
+        _currentIndex = _messages.Count;
+        return remaining;
+    }
+
     public string GetNextCommand(double delta)
     {
         _timer += (float)delta;
