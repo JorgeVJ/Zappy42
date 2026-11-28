@@ -7,7 +7,7 @@ using Godot;
 /// <remarks>
 /// La perilla se desplaza interpolando <c>_knobT</c> hacia su destino en
 /// _Process, que se auto-desactiva al terminar la animación para no consumir
-/// frames en reposo. Los colores provienen de ui/Neumorphism.cs.
+/// frames en reposo. Colores y duración salen de ui/DesignSystem.cs.
 /// </remarks>
 public partial class ToggleSwitch : Control
 {
@@ -17,7 +17,7 @@ public partial class ToggleSwitch : Control
     private const float SwitchWidth = 52f;
     private const float SwitchHeight = 28f;
     private const float KnobPadding = 3f;
-    private const float AnimSpeed = 8f;
+    private const float AnimSpeed = 1f / Duration.Fast;
 
     private bool _on;
     private float _knobT;
@@ -65,13 +65,13 @@ public partial class ToggleSwitch : Control
     public override void _Draw()
     {
         float r = SwitchHeight / 2f;
-        Color track = Neumorphism.TrackOff.Lerp(Neumorphism.TrackOn, _knobT);
+        Color track = ThemePalette.Surface2.Lerp(ThemePalette.Accent, _knobT);
         DrawCapsule(track, r);
 
         float knobX = Mathf.Lerp(r, SwitchWidth - r, _knobT);
         float knobR = r - KnobPadding;
-        DrawCircle(new Vector2(knobX, r), knobR + 1f, Neumorphism.Shadow);
-        DrawCircle(new Vector2(knobX, r), knobR, Neumorphism.Knob);
+        DrawCircle(new Vector2(knobX, r), knobR + 1f, ThemePalette.Shadow);
+        DrawCircle(new Vector2(knobX, r), knobR, ThemePalette.Knob);
     }
 
     /// <summary>Dibuja la pista como cápsula (dos círculos + rectángulo central).</summary>

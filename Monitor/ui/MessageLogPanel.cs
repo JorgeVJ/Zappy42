@@ -54,16 +54,19 @@ public partial class MessageLogPanel : CollapsiblePanel
     private static string GetColor(string cmd) => cmd switch
     {
         "pnw"                              => "#00e5ff",
-        "pdi"                              => "#ff4444",
+        "pdi"                              => Hex(ThemePalette.Danger),
         "ppo"                              => "#dddddd",
-        "plv"                              => "#44ff88",
-        "pbc"                              => "#ffee00",
+        "plv"                              => Hex(ThemePalette.Success),
+        "pbc"                              => Hex(ThemePalette.Warning),
         "pic" or "pie"                     => "#ff8800",
         "enw" or "eht" or "ebo" or "edi"   => "#cc88ff",
         "bct" or "pgt" or "pdr"
             or "pfk" or "pin" or "pex"     => "#999999",
         "msz" or "tna" or "sgt"
-            or "seg" or "smg"              => "#4499ff",
+            or "seg" or "smg"              => Hex(ThemePalette.Info),
         _                                  => "#ffffff",
     };
+
+    /// <summary>Color de la paleta como "#rrggbb" para BBCode.</summary>
+    private static string Hex(Color c) => "#" + c.ToHtml(false);
 }

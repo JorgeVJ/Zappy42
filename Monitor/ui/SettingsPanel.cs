@@ -69,7 +69,7 @@ public partial class SettingsPanel : CollapsiblePanel
     private ToggleSwitch AddRow(string label, bool defaultOn)
     {
         HBoxContainer row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", 12);
+        row.AddThemeConstantOverride("separation", Spacing.Md);
 
         Label lbl = new Label();
         lbl.Text = label;
@@ -90,7 +90,7 @@ public partial class SettingsPanel : CollapsiblePanel
     private HSlider AddSliderRow(string label, float min, float max, float value)
     {
         HBoxContainer row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", 12);
+        row.AddThemeConstantOverride("separation", Spacing.Md);
 
         Label lbl = new Label();
         lbl.Text = label;

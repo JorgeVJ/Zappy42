@@ -50,8 +50,8 @@ public partial class CollapsiblePanel : Control
         panel.AddChild(new ResizeBehavior());
 
         MarginContainer margin = new MarginContainer();
-        margin.AddThemeConstantOverride("margin_left",   8);
-        margin.AddThemeConstantOverride("margin_right",  8);
+        margin.AddThemeConstantOverride("margin_left",   Spacing.Sm);
+        margin.AddThemeConstantOverride("margin_right",  Spacing.Sm);
         margin.AddThemeConstantOverride("margin_top",    6);
         margin.AddThemeConstantOverride("margin_bottom", 6);
         panel.AddChild(margin);
@@ -124,7 +124,7 @@ public partial class CollapsiblePanel : Control
         if (_minimizedTray == null || !IsInstanceValid(_minimizedTray))
         {
             _minimizedTray = new HBoxContainer();
-            _minimizedTray.AddThemeConstantOverride("separation", 8);
+            _minimizedTray.AddThemeConstantOverride("separation", Spacing.Sm);
             _minimizedTray.SetAnchorsAndOffsetsPreset(
                 Control.LayoutPreset.TopLeft, Control.LayoutPresetMode.Minsize, 10);
             GetParent().CallDeferred(Node.MethodName.AddChild, _minimizedTray);
@@ -134,6 +134,9 @@ public partial class CollapsiblePanel : Control
 
     /// <summary>Arranca el panel colapsado (solo su botón en la bandeja compartida).</summary>
     protected void StartCollapsed() => Collapse();
+
+    /// <summary>True si el panel está expandido (no solo su botón en la bandeja).</summary>
+    public bool IsExpanded => PanelRoot != null && PanelRoot.Visible;
 
     /// <summary>Alterna entre expandido y colapsado.</summary>
     public void Toggle()

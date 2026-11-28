@@ -12,14 +12,14 @@ using Godot;
 /// </remarks>
 public partial class HelpPanel : CollapsiblePanel
 {
-    /// <summary>Color de acento para los títulos de sección (verde neumórfico).</summary>
-    private static readonly Color SectionColor = new Color(0.27f, 1f, 0.53f);
+    /// <summary>Color de acento para los títulos de sección.</summary>
+    private static readonly Color SectionColor = ThemePalette.Accent;
 
     public override void _Ready()
     {
         Setup("Controles", new Rect2(20, 60, 300, 360), minimizedIcon: "help");
         Neumorphism.StylePanel(PanelRoot);
-        Content.AddThemeConstantOverride("separation", 4);
+        Content.AddThemeConstantOverride("separation", Spacing.Xs);
         BuildRows();
         StartCollapsed();
     }
@@ -66,7 +66,7 @@ public partial class HelpPanel : CollapsiblePanel
     private void AddShortcut(string action, string key)
     {
         HBoxContainer row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", 12);
+        row.AddThemeConstantOverride("separation", Spacing.Md);
 
         Label actionLbl = new Label();
         actionLbl.Text = action;
@@ -76,7 +76,7 @@ public partial class HelpPanel : CollapsiblePanel
         Label keyLbl = new Label();
         keyLbl.Text = key;
         keyLbl.HorizontalAlignment = HorizontalAlignment.Right;
-        keyLbl.AddThemeColorOverride("font_color", new Color(0.75f, 0.78f, 0.82f));
+        keyLbl.AddThemeColorOverride("font_color", ThemePalette.TextMuted);
         row.AddChild(keyLbl);
 
         Content.AddChild(row);
