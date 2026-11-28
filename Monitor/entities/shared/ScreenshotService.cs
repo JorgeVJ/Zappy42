@@ -39,7 +39,9 @@ public partial class ScreenshotService : Node
         Directory.CreateDirectory(_dirAbs);
         _latestPath = Path.Combine(_dirAbs, "latest.png");
 
-        if (AutoCapture)
+        // Con el puente de automatización encendido la captura la pide el puente: una auto-captura
+        // periódica esperaría el mismo FramePostDraw y escribiría a disco en mitad de un journey.
+        if (AutoCapture && !AutomationBridge.TryReadPort(out _))
         {
             Timer timer = new Timer { WaitTime = CaptureInterval, Autostart = true, OneShot = false };
             timer.Timeout += () => _ = Capture(null);

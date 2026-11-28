@@ -1,0 +1,20 @@
+{
+  "name": "ui-review-selection",
+  "description": "Sesión de ui-review: inventario de la casilla con más recursos y de un jugador (seleccionado como desde su fila de TeamProgressPanel, con cámara siguiéndolo). La casilla se captura primero, con la cámara aún fija: la rejilla de casillas amplifica cualquier variación de cámara. Continúa ui-review-main. Slugs 06-07, no renombrar.",
+  "settle": 2,
+  "steps": [
+    { "do": "invoke", "action": "select.tile.richest" },
+    { "do": "wait", "frames": 10 },
+    { "do": "expect", "inventory_visible": true },
+    { "do": "screenshot", "as": "07-inventory-tile" },
+    { "do": "invoke", "action": "selection.clear" },
+    { "do": "expect", "inventory_visible": false },
+
+    { "do": "invoke", "action": "select.player.first" },
+    { "do": "wait", "frames": 60 },
+    { "do": "expect", "inventory_visible": true },
+    { "do": "screenshot", "as": "06-inventory-player" },
+    { "do": "invoke", "action": "selection.clear" },
+    { "do": "expect", "inventory_visible": false }
+  ]
+}

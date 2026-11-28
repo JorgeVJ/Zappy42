@@ -16,3 +16,17 @@
 /Tests/GetOpt/server
 /Tests/GetOpt/client
 /Tests/Validators/server
+
+# Entorno virtual del MCP zappy (ver Tools/zappy-mcp/README.md)
+/Tools/zappy-mcp/.venv/
+
+# UI review captures (ui-review skill) — reports and prompts stay versioned
+UIState/**/*.png
+UIState/**/*.jpg
+UIState/**/*.jpeg
+UIState/**/*.gif
+UIState/**/*.webp
+
+# Bytecode de Python del MCP zappy
+__pycache__/
+*.pyc

@@ -105,7 +105,7 @@ public partial class TeamProgressPanel : CollapsiblePanel
         GetTree().CurrentScene.AddChild(canvas);
 
         ColorRect bg = new ColorRect();
-        bg.Color = new Color(0f, 0f, 0f, 0.72f);
+        bg.Color = new Color(0f, 0f, 0f, Opacity.Scrim);
         bg.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         canvas.AddChild(bg);
 
@@ -113,12 +113,15 @@ public partial class TeamProgressPanel : CollapsiblePanel
         lbl.Text                = $"🏆  {teamName}  GANA";
         lbl.HorizontalAlignment = HorizontalAlignment.Center;
         lbl.VerticalAlignment   = VerticalAlignment.Center;
-        lbl.AddThemeFontSizeOverride("font_size", 48);
+        lbl.AddThemeFontSizeOverride("font_size", FontSize.Display);
         lbl.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         canvas.AddChild(lbl);
 
         _winnerCanvas = canvas;
     }
+
+    /// <summary>True mientras el overlay de "equipo ganador" está montado.</summary>
+    public bool WinnerVisible => _winnerCanvas != null;
 
     /// <summary>Quita el overlay de "equipo ganador" (si está visible).</summary>
     public void HideWinner()
@@ -182,7 +185,7 @@ public partial class TeamProgressPanel : CollapsiblePanel
         teamHeader.FitContent    = true;
         teamHeader.AutowrapMode  = TextServer.AutowrapMode.Off;
 
-        string teamColor = isLeading ? "#44ff88" : "#dddddd";
+        string teamColor = isLeading ? "#" + ThemePalette.Success.ToHtml(false) : "#dddddd";
         string crown     = isLeading ? "👑 " : "";
         string stats     = players.Count > 0
             ? $"  {players.Count} jug.  |  Nv. máx: {maxLevel}"
@@ -208,7 +211,7 @@ public partial class TeamProgressPanel : CollapsiblePanel
         btn.CustomMinimumSize   = new Vector2(110, 0);
         btn.SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin;
         btn.AddThemeColorOverride("font_color",       GetLevelColor(p.Level));
-        btn.AddThemeColorOverride("font_hover_color", Colors.White);
+        btn.AddThemeColorOverride("font_hover_color", ThemePalette.Text);
         int capturedId = p.Id;
         btn.Pressed += () => PlayerSelected?.Invoke(capturedId);
         row.AddChild(btn);

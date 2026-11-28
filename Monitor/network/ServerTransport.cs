@@ -160,11 +160,38 @@ public partial class ServerTransport : Node
         _mockServer?.SetSpeed(t);
     }
 
+    /// <summary>
+    /// Con true, el modo mock deja de pedir líneas a MockServer en _Process. Lo activa el puente de
+    /// automatización al arrancar, para que el mundo vacío inicial no dependa del retardo del mock.
+    /// </summary>
+    public bool HoldMock { get; set; }
+
+    /// <summary>True si hay mock y ya entregó toda su secuencia predefinida.</summary>
+    public bool MockScriptFinished => _mockServer?.ScriptFinished ?? false;
+
+    /// <summary>
+    /// Retiene el mock y devuelve lo que queda de su secuencia predefinida, para que quien llama la
+    /// entregue a su ritmo con <see cref="EmitMockLine"/>. Lista vacía si no hay mock.
+    /// </summary>
+    public List<string> TakeMockScript()
+    {
+        HoldMock = true;
+        return _mockServer?.TakeRemainingScript() ?? new List<string>();
+    }
+
+    /// <summary>Entrega una línea como si la hubiera generado MockServer.</summary>
+    public void EmitMockLine(string line)
+    {
+        Log.Debug("[MOCK] " + line);
+        LineReceived?.Invoke(line);
+    }
+
     public override void _Process(double delta)
     {
         if (_mockServer != null)
         {
-            ProcessMockTick(delta);
+            if (!HoldMock)
+                ProcessMockTick(delta);
             return;
         }
 
@@ -180,10 +207,7 @@ public partial class ServerTransport : Node
     {
         string mockMsg = _mockServer.GetNextCommand(delta);
         if (!string.IsNullOrEmpty(mockMsg))
-        {
-            Log.Debug("[MOCK] " + mockMsg);
-            LineReceived?.Invoke(mockMsg);
-        }
+            EmitMockLine(mockMsg);
     }
 
     private void ProcessRealSocket()

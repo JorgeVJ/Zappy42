@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 
 /// <summary>
 /// Hub central: cablea los componentes (transporte, dispatcher, managers, UI) y
@@ -34,6 +35,7 @@ public partial class Connection : Node
     private ServerTransport _transport;
     private MessageDispatcher _dispatcher;
     private SelectionController _selectionController;
+    private CameraFollowBehavior _followBehavior;
 
     /// <summary>
     /// Pon a true para usar el servidor simulado sin intentar conexión real.
@@ -43,13 +45,27 @@ public partial class Connection : Node
 
     private CrowdSystem _crowd;
 
+    /// <remarks>
+    /// Accesos de solo lectura para el puente de automatización (Monitor/automation/), que actúa
+    /// sobre las mismas piezas que el usuario en vez de duplicar su lógica.
+    /// </remarks>
+    public MessageLogPanel MessageLog => _logPanel;
+    public TeamProgressPanel TeamPanel => _teamPanel;
+    public SettingsPanel Settings => _settingsPanel;
+    public HelpPanel Help => _helpPanel;
+    public InventoryPanel InventoryView => inventoryPanel;
+    public ServerTransport Transport => _transport;
+    public TimelineController Timeline => _timeline;
+    public PlayerManager Players => playerManager;
+    public IReadOnlyList<string> TeamNames => teams;
+
     public override void _Ready()
     {
         SetupNodeReferences();
 
-        CameraFollowBehavior followBehavior = SetupCameraAndSelection();
+        _followBehavior = SetupCameraAndSelection();
         SetupCrowdSystem();
-        SetupPanels(followBehavior);
+        SetupPanels();
         SetupTransport();
         SetupDispatcherAndTimeline();
     }
@@ -91,21 +107,14 @@ public partial class Connection : Node
     /// input por encima de los anteriores. Forzamos a TimelineBar al final
     /// para que su slider no quede tapado por esos paneles.
     /// </remarks>
-    private void SetupPanels(CameraFollowBehavior followBehavior)
+    private void SetupPanels()
     {
         _logPanel = new MessageLogPanel();
         _ui.AddChild(_logPanel);
 
         _teamPanel = new TeamProgressPanel();
         _ui.AddChild(_teamPanel);
-        _teamPanel.PlayerSelected += id =>
-        {
-            if (playerManager.TryGet(id, out Player p))
-            {
-                _selectionController.ShowInventory(p);
-                followBehavior.StartFollowing(p);
-            }
-        };
+        _teamPanel.PlayerSelected += SelectPlayer;
 
         _settingsPanel = new SettingsPanel();
         _ui.AddChild(_settingsPanel);
@@ -216,6 +225,43 @@ public partial class Connection : Node
             return;
 
         _transport.SendMessage(msg);
+    }
+
+    /// <summary>
+    /// Selecciona un jugador por id: muestra su inventario y la cámara lo sigue. Es lo que hace
+    /// pulsar su fila en TeamProgressPanel.
+    /// </summary>
+    public void SelectPlayer(int id)
+    {
+        if (playerManager.TryGet(id, out Player p))
+        {
+            _selectionController.ShowInventory(p);
+            _followBehavior.StartFollowing(p);
+        }
+    }
+
+    /// <summary>
+    /// Selecciona la casilla (x, y) y muestra su inventario, igual que clicar el terreno. Devuelve
+    /// false si la casilla no existe (mapa sin inicializar o fuera de rango).
+    /// </summary>
+    public bool SelectTile(int x, int y)
+    {
+        Tile tile = terrainManager.GetTile(x, y);
+        if (tile == null)
+            return false;
+
+        terrainManager.SelectTile(x, y);
+        _selectionController.ShowInventory(tile);
+        return true;
+    }
+
+    /// <summary>Quita cualquier selección: resaltado, casilla, seguimiento de cámara e inventario.</summary>
+    public void ClearSelection()
+    {
+        _followBehavior.StopFollowing();
+        terrainManager.DeselectTile();
+        _selectionController.ShowInventory(null);
+        inventoryPanel.HidePanel();
     }
 
     public override void _UnhandledInput(InputEvent e)

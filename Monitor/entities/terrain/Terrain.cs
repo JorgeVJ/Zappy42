@@ -115,6 +115,15 @@ public partial class Terrain : Node3D
 		_animalSystem = GetNodeOrNull<AnimalSystem>("AnimalSystem");
 	}
 
+	/// <summary>True si el mar procedural (WaterSystem) está visible.</summary>
+	public bool WaterEnabled => _waterSystem?.Visible ?? false;
+
+	/// <summary>True si la decoración estática y el césped (DecorationSystem + GrassSystem) están visibles.</summary>
+	public bool DecorationsEnabled => (_decorationSystem?.Visible ?? false) && (_grassSystem?.Visible ?? true);
+
+	/// <summary>True si la fauna (AnimalSystem) está visible.</summary>
+	public bool AnimalsEnabled => _animalSystem?.Visible ?? false;
+
 	/// <summary>Muestra u oculta el mar procedural (WaterSystem).</summary>
 	public void SetWaterEnabled(bool enabled)
 	{

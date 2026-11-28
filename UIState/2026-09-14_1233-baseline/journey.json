@@ -1,0 +1,17 @@
+{
+  "journey": "ui-journey (Zappy42) — Tools/zappy-mcp/capture.py: ui-review-startup, ui-review-main, ui-review-selection, ui-review-timeline",
+  "commit": "063669c",
+  "capturedAt": "2026-09-14T12:37:08+02:00",
+  "screens": [
+    "01-startup-empty",
+    "02-main-live",
+    "03-panels-collapsed",
+    "04-help-panel",
+    "05-settings-panel",
+    "06-inventory-player",
+    "07-inventory-tile",
+    "08-timeline-past",
+    "09-winner-overlay"
+  ],
+  "notes": "Commit 063669c con cambios sin commitear (puente de automatización, docs y rediseño de UI en curso). Monitor en modo mock a 1600x900, día/noche congelado en 0.5, música silenciada. No reproducible: hora de reloj en las líneas del log y steering fino de CrowdSystem."
+}

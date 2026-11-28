@@ -1,0 +1,34 @@
+{
+  "name": "ui-review-main",
+  "description": "Sesión de ui-review: entrega el guion completo del mock y recorre la vista principal y sus paneles plegables. Continúa ui-review-startup. Slugs 02-05, no renombrar.",
+  "settle": 2,
+  "steps": [
+    { "do": "invoke", "action": "mock.drain" },
+    { "do": "invoke", "action": "world.freeze" },
+    { "do": "wait", "frames": 120 },
+    { "do": "expect", "mock_done": true, "held": true, "min_players": 1 },
+    { "do": "screenshot", "as": "02-main-live" },
+
+    { "do": "invoke", "action": "ui.log.toggle" },
+    { "do": "invoke", "action": "ui.teams.toggle" },
+    { "do": "wait", "frames": 5 },
+    { "do": "expect", "panel": "log", "expanded": false },
+    { "do": "expect", "panel": "teams", "expanded": false },
+    { "do": "screenshot", "as": "03-panels-collapsed" },
+    { "do": "invoke", "action": "ui.log.toggle" },
+    { "do": "invoke", "action": "ui.teams.toggle" },
+
+    { "do": "invoke", "action": "ui.help.toggle" },
+    { "do": "wait", "frames": 5 },
+    { "do": "expect", "panel": "help", "expanded": true },
+    { "do": "screenshot", "as": "04-help-panel" },
+    { "do": "invoke", "action": "ui.help.toggle" },
+
+    { "do": "invoke", "action": "ui.settings.toggle" },
+    { "do": "wait", "frames": 5 },
+    { "do": "expect", "panel": "settings", "expanded": true },
+    { "do": "screenshot", "as": "05-settings-panel" },
+    { "do": "invoke", "action": "ui.settings.toggle" },
+    { "do": "expect", "panel": "settings", "expanded": false }
+  ]
+}

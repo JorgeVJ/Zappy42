@@ -12,18 +12,13 @@ using System.Collections.Generic;
 /// </remarks>
 public static class IconButton
 {
-    public const float Size = 36f;
-
-    private const int CornerRadius  = 6;
-    private const int ContentMargin = 7;
-
     private static readonly Color BgNormal   = new Color(0.10f, 0.10f, 0.12f, 0.55f);
     private static readonly Color BgHover    = new Color(0.22f, 0.22f, 0.26f, 0.80f);
     private static readonly Color BgPressed  = new Color(0.06f, 0.06f, 0.08f, 0.90f);
     private static readonly Color BgDisabled = new Color(0.10f, 0.10f, 0.12f, 0.30f);
 
-    private static readonly Color IconNormal   = Colors.White;
-    private static readonly Color IconDisabled = new Color(1f, 1f, 1f, 0.35f);
+    private static readonly Color IconNormal   = ThemePalette.Text;
+    private static readonly Color IconDisabled = new Color(ThemePalette.Text, Opacity.Disabled);
 
     /// <summary>
     /// Caché por nombre para no recargar la textura en cada frame (ej. el swap
@@ -48,7 +43,7 @@ public static class IconButton
     public static void Style(Button btn)
     {
         btn.Text              = "";
-        btn.CustomMinimumSize = new Vector2(Size, Size);
+        btn.CustomMinimumSize = new Vector2(ControlSize.Md, ControlSize.Md);
         btn.ExpandIcon        = true;
         btn.IconAlignment     = HorizontalAlignment.Center;
         btn.Flat              = false;
@@ -77,8 +72,8 @@ public static class IconButton
     private static StyleBoxFlat MakeBox(Color bg)
     {
         StyleBoxFlat box = new StyleBoxFlat { BgColor = bg };
-        box.SetCornerRadiusAll(CornerRadius);
-        box.SetContentMarginAll(ContentMargin);
+        box.SetCornerRadiusAll(Radius.Sm);
+        box.SetContentMarginAll(Spacing.Sm);
         return box;
     }
 }

@@ -1,0 +1,22 @@
+{
+  "name": "ui-review-timeline",
+  "description": "Sesión de ui-review: barra de tiempo en una franja pasada (mitad del guion) y overlay de equipo ganador. Continúa ui-review-selection. Slugs 08-09, no renombrar.",
+  "settle": 2,
+  "steps": [
+    { "do": "invoke", "action": "timeline.jump_middle" },
+    { "do": "wait", "frames": 30 },
+    { "do": "expect", "timeline_live": false },
+    { "do": "screenshot", "as": "08-timeline-past" },
+    { "do": "invoke", "action": "timeline.live" },
+    { "do": "wait", "frames": 30 },
+    { "do": "expect", "timeline_live": true },
+
+    { "do": "invoke", "action": "ui.winner.show" },
+    { "do": "wait", "frames": 5 },
+    { "do": "expect", "winner_visible": true },
+    { "do": "screenshot", "as": "09-winner-overlay" },
+    { "do": "invoke", "action": "ui.winner.hide" },
+    { "do": "wait", "frames": 2 },
+    { "do": "expect", "winner_visible": false }
+  ]
+}
